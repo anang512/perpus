@@ -1,10 +1,10 @@
 {
   "functions": {
-    "api/*.php": { "runtime": "vercel-php@0.7.4", "maxDuration": 15 }
+    "api/router.php": { "runtime": "vercel-php@0.7.4", "maxDuration": 15 }
   },
   "routes": [
     { "handle": "filesystem" },
-    { "src": "/", "dest": "/api/index.php" },
-    { "src": "/([A-Za-z0-9_-]+)\\.php", "dest": "/api/$1.php" }
+    { "src": "/", "dest": "/api/router.php?__p=index" },
+    { "src": "/([A-Za-z0-9_-]+)\\.php", "dest": "/api/router.php?__p=$1" }
   ]
 }
